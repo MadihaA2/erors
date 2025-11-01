@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Error Handling Example (JavaScript)</title>
+</head>
+<body>
+  <h2>🚗 Lamborghini Data Fetch (with Error Handling)</h2>
+  <p id="message">Starting...</p>
+  <div id="details"></div>
+
+  <script>
+    // ✅ Step 1: Async function with error handling
+    async function fetchLamborghiniData() {
+      document.getElementById("message").innerText = "⏳ Fetching data...";
+
+      try {
+        // ✅ Step 2: Simulate data fetching
+        const carData = await new Promise((resolve, reject) => {
+          setTimeout(() => {
+            // Change this to true or false to test success/error
+            let success = false;
+
+            if (success) {
+              resolve({
+                brand: "Lamborghini",
+                model: "Huracán EVO",
+                year: "2024",
+                topSpeed: "325 km/h",
+                engine: "5.2L V10",
+                price: "$250,000"
+              });
+            } else {
+              reject("❌ Failed to load Lamborghini data. Please try again later.");
+            }
+          }, 2000);
+        });
+
+        // ✅ Step 3: Show data if successful
+        document.getElementById("message").innerText = "✅ Data Loaded Successfully!";
+        document.getElementById("details").innerHTML = `
+          <strong>Brand:</strong> ${carData.brand}<br>
+          <strong>Model:</strong> ${carData.model}<br>
+          <strong>Year:</strong> ${carData.year}<br>
+          <strong>Top Speed:</strong> ${carData.topSpeed}<br>
+          <strong>Engine:</strong> ${carData.engine}<br>
+          <strong>Price:</strong> ${carData.price}
+        `;
+      } 
+      catch (error) {
+        // ❌ Step 4: Handle the error
+        document.getElementById("message").innerText = "⚠️ Error occurred!";
+        document.getElementById("details").innerText = error;
+      }
+    }
+
+    // ✅ Step 5: Run the function
+    fetchLamborghiniData();
+  </script>
+</body>
+</html>
